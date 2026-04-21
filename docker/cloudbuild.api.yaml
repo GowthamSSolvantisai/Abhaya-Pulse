@@ -1,0 +1,20 @@
+# Cloud Build: push API image to Artifact Registry.
+# Usage (from repo root):
+#   export IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO}/api:latest"
+#   gcloud builds submit . --config docker/cloudbuild.api.yaml --substitutions=_IMAGE="$IMAGE"
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - docker/Dockerfile.api
+      - -t
+      - ${_IMAGE}
+      - .
+
+images:
+  - ${_IMAGE}
+
+options:
+  logging: CLOUD_LOGGING_ONLY

@@ -1,0 +1,25 @@
+# Cloud Build: Next.js web image. NEXT_PUBLIC_API_URL is baked in at build time.
+#
+# Usage (from repo root):
+#   export NEXT_PUBLIC_API_URL="https://YOUR-API-xxxxx.run.app/api/v1"
+#   export IMAGE_WEB="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO}/web:latest"
+#   gcloud builds submit . --config docker/cloudbuild.web.yaml \
+#     --substitutions=_IMAGE="$IMAGE_WEB",_NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL"
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - docker/Dockerfile.web
+      - --build-arg
+      - NEXT_PUBLIC_API_URL=${_NEXT_PUBLIC_API_URL}
+      - -t
+      - ${_IMAGE}
+      - .
+
+images:
+  - ${_IMAGE}
+
+options:
+  logging: CLOUD_LOGGING_ONLY

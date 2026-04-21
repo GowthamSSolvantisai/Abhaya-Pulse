@@ -1,0 +1,29 @@
+{
+  "name": "abhayapulse",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.1.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "turbo start",
+    "lint": "turbo lint",
+    "clean": "turbo clean && rm -rf node_modules",
+    "db:generate": "pnpm --filter @abhayapulse/database generate",
+    "db:push": "pnpm --filter @abhayapulse/database push",
+    "db:migrate": "pnpm --filter @abhayapulse/database migrate",
+    "db:studio": "pnpm --filter @abhayapulse/database studio",
+    "db:seed": "pnpm --filter @abhayapulse/database seed",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "prettier": "^3.3.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
